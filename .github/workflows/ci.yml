@@ -40,6 +40,9 @@ jobs:
             exit 1
           fi
 
+      - name: Install Chromium for Storybook tests
+        run: npx playwright install --with-deps chromium
+
       - name: Unit + integration tests (Vitest + PGlite, no DB service needed)
         run: npx vitest run
 
