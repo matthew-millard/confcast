@@ -1,12 +1,18 @@
 import { PlusIcon } from "@phosphor-icons/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn } from "storybook/test";
+import { expect, fn, waitFor } from "storybook/test";
 import { Button } from "@components/Button/Button";
 
 const meta = {
   component: Button,
   tags: ["autodocs"],
-  args: { children: "Create account", icon: "None", disabled: false, onClick: fn() },
+  args: {
+    children: "Create account",
+    icon: "None",
+    disabled: false,
+    pending: false,
+    onClick: fn(),
+  },
   argTypes: {
     type: { control: "inline-radio", options: ["button", "submit", "reset"] },
     icon: {
@@ -38,6 +44,19 @@ export const Disabled: Story = {
     await expect(button).toBeDisabled();
     await userEvent.click(button);
     await expect(args.onClick).not.toHaveBeenCalled();
+  },
+};
+
+export const Pending: Story = {
+  args: { pending: true },
+  play: async ({ args, canvas, canvasElement, userEvent }) => {
+    const button = canvas.getByRole("button", { name: "Create account" });
+    await expect(button).toHaveAttribute("aria-busy", "true");
+    button.focus();
+    await expect(button).toHaveFocus();
+    await userEvent.click(button);
+    await expect(args.onClick).not.toHaveBeenCalled();
+    await waitFor(() => expect(canvasElement.querySelector('[class*="spinner"]')).not.toBeNull());
   },
 };
 

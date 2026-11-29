@@ -10,7 +10,6 @@ import { sendVerificationEmail } from "@domain/.server/email";
 import { HONEYPOT_FIELD, signupSchema } from "@domain/signup";
 import { checkSignupRateLimit } from "@domain/.server/rateLimit";
 import { buildVerifyUrl, issueVerificationToken } from "@domain/.server/verification";
-import { useDelayedPending } from "@hooks/useDelayedPending";
 import { APP_NAME } from "@lib/app";
 import type { Route } from "./+types/signup";
 
@@ -81,7 +80,6 @@ export async function action({ request }: Route.ActionArgs) {
 export default function Signup({ actionData }: Route.ComponentProps) {
   const navigation = useNavigation();
   const submitting = navigation.state !== "idle";
-  const pending = useDelayedPending(submitting);
 
   const [form, fields] = useForm({
     lastResult: actionData,
@@ -129,8 +127,8 @@ export default function Signup({ actionData }: Route.ComponentProps) {
 
         <p id={form.errorId}>{form.errors?.[0]}</p>
 
-        <Button type="submit" disabled={submitting}>
-          {pending ? "Creating…" : "Create account"}
+        <Button type="submit" pending={submitting}>
+          Create account
         </Button>
       </Form>
     </>
