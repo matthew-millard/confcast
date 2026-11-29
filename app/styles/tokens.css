@@ -1,0 +1,270 @@
+/* ==========================================================================
+   Primitives
+   ========================================================================== */
+
+:root {
+  --white: #ffffff;
+
+  --gray-50: #fbfaf8;
+  --gray-100: #f5f5f4;
+  --gray-200: #e8e6e4;
+  --gray-300: #d5d4d2;
+  --gray-400: #a6a4a2;
+  --gray-500: #7b7a79;
+  --gray-600: #5e5d5c;
+  --gray-700: #484747;
+  --gray-800: #333332;
+  --gray-900: #262626;
+  --gray-950: #1e1e1e;
+
+  --forest-50: #ecfbf5;
+  --forest-100: #daf4ea;
+  --forest-200: #bde5d7;
+  --forest-300: #9ad2bf;
+  --forest-400: #74b8a2;
+  --forest-500: #529f87;
+  --forest-600: #36856e;
+  --forest-700: #216f5b;
+  --forest-800: #035946;
+  --forest-900: #004334;
+  --forest-950: #002c21;
+
+  --sage-50: #edfbef;
+  --sage-100: #e1f7e5;
+  --sage-200: #c7e8cd;
+  --sage-300: #a8d4b1;
+  --sage-400: #83b68d;
+  --sage-500: #659b71;
+  --sage-600: #537d5c;
+  --sage-700: #396041;
+  --sage-800: #2a5535;
+  --sage-900: #1c3e25;
+  --sage-950: #0f2514;
+
+  --garnet-50: #fff2f2;
+  --garnet-100: #ffe8e7;
+  --garnet-200: #ffcdcc;
+  --garnet-300: #ffacab;
+  --garnet-400: #f18284;
+  --garnet-500: #d86165;
+  --garnet-600: #b9454c;
+  --garnet-700: #972c35;
+  --garnet-800: #81242c;
+  --garnet-900: #60171e;
+  --garnet-950: #3c0b10;
+
+  --pink-50: #fff1fb;
+  --pink-100: #ffe1f2;
+  --pink-200: #edb8d5;
+  --pink-300: #e19cc3;
+  --pink-400: #cd7eac;
+  --pink-500: #b56494;
+  --pink-600: #994e7b;
+  --pink-700: #7f3e65;
+  --pink-800: #653050;
+  --pink-900: #4b233b;
+  --pink-950: #301525;
+}
+
+/* ==========================================================================
+   Semantic tokens: --{category}-{role}-{state}
+   ========================================================================== */
+
+:root {
+  /* The colour that contrasts with the background, as RGB channels.
+     Every transparent border and fill is built from it. */
+  --contrast-rgb: 30 30 30;
+
+  /* Backgrounds */
+  --bg-page: var(--gray-100);
+  --bg-surface: var(--white);
+  --bg-brand: var(--forest-900);
+  --bg-action: var(--forest-800);
+  --bg-action-hover: var(--forest-900);
+  --bg-action-active: var(--forest-950);
+
+  /* Text */
+  --text-default: var(--gray-950);
+  --text-on-action: var(--white);
+  --text-on-action-active: var(--white);
+  --text-on-brand: var(--white);
+  --text-success: var(--sage-700);
+  --text-warning: var(--gray-950);
+  --text-error: var(--garnet-700);
+
+  /* Borders */
+  --border-focus: var(--forest-800);
+  --border-error: var(--garnet-600);
+
+  /* Icons */
+  --icon-success: var(--sage-600);
+  --icon-warning: var(--gray-950);
+  --icon-error: var(--garnet-600);
+  --icon-live: var(--sage-600);
+}
+
+/* ==========================================================================
+   Typography
+   ========================================================================== */
+
+:root {
+  --font-family: "Onest", system-ui, sans-serif;
+  --font-family-mono:
+    "JetBrains Mono", ui-monospace, monospace; /* code and changing numbers only */
+
+  --font-size-xs: 0.75rem; /* 12px */
+  --font-size-sm: 0.8125rem; /* 13px */
+  --font-size-base: 1rem; /* 16px */
+  --font-size-lg: clamp(1.188rem, 1.142rem + 0.1942vw, 1.375rem); /* 19 to 22px */
+  --font-size-xl: clamp(1.438rem, 1.362rem + 0.3236vw, 1.75rem); /* 23 to 28px */
+  --font-size-2xl: clamp(1.75rem, 1.629rem + 0.5178vw, 2.25rem); /* 28 to 36px */
+  --font-size-3xl: clamp(2.062rem, 1.835rem + 0.9709vw, 3rem); /* 33 to 48px */
+  --font-size-4xl: clamp(2.5rem, 2.136rem + 1.553vw, 4rem); /* 40 to 64px */
+
+  --font-weight-regular: 400; /* body text */
+  --font-weight-medium: 500; /* names, labels */
+  --font-weight-semibold: 600; /* buttons, card titles */
+  --font-weight-bold: 700; /* headings */
+
+  --line-height-heading: 1.2;
+  --line-height-body: 1.5;
+
+  --underline-offset: 0.125em;
+}
+
+/* ==========================================================================
+   Spacing
+   ========================================================================== */
+
+:root {
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-5: 1.25rem; /* 20px */
+  --space-6: 1.5rem; /* 24px */
+  --space-8: clamp(2rem, 1.757rem + 1.036vw, 3rem); /* 32 to 48px */
+  --space-10: clamp(2.5rem, 2.136rem + 1.553vw, 4rem); /* 40 to 64px */
+  --space-12: clamp(3rem, 2.515rem + 2.071vw, 5rem); /* 48 to 80px */
+  --space-16: clamp(4rem, 3.515rem + 2.071vw, 6rem); /* 64 to 96px */
+}
+
+/* ==========================================================================
+   Radius: squircle curves with one square corner (bottom left).
+   ========================================================================== */
+
+:root {
+  --radius-sm: 7px 7px 7px 0; /* badges, Live pill */
+  --radius-md: 10px 10px 10px 0; /* buttons, inputs */
+  --radius-lg: 12px 12px 12px 0; /* cards, question cards, modals */
+  --radius-full: 9999px; /* dots, avatars */
+
+  --corner-shape: squircle;
+}
+
+/* Focus (placeholder, to revisit). Keyboard only, via :focus-visible.
+   Use as: outline: var(--focus-outline); outline-offset: var(--focus-offset); */
+
+:root {
+  --focus-outline: 1px solid currentColor;
+  --focus-offset: -3px;
+}
+
+/* ==========================================================================
+   Elevations
+   ========================================================================== */
+
+:root {
+  --shadow-rgb: 30 30 30;
+
+  --shadow-raised:      /* cards */
+    0 0 0 0.5px rgb(var(--shadow-rgb) / 0.06), 0 1px 2px rgb(var(--shadow-rgb) / 0.04),
+    0 4px 16px rgb(var(--shadow-rgb) / 0.06);
+  --shadow-floating:    /* dropdowns, menus, toasts */
+    0 0 0 0.5px rgb(var(--shadow-rgb) / 0.08), 0 2px 6px rgb(var(--shadow-rgb) / 0.06),
+    0 16px 40px rgb(var(--shadow-rgb) / 0.16);
+  --shadow-overlay:     /* modals */
+    0 0 0 0.5px rgb(var(--shadow-rgb) / 0.06), 0 4px 12px rgb(var(--shadow-rgb) / 0.06),
+    0 32px 80px rgb(var(--shadow-rgb) / 0.22);
+
+  /* Frosted glass for small floating surfaces only (dropdowns, menus, toasts).
+     Use as: background: var(--bg-floating); backdrop-filter: var(--blur-floating); */
+  --bg-floating: rgb(255 255 255 / 0.72);
+  --blur-floating: blur(20px) saturate(180%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --bg-floating: var(--bg-surface);
+    --blur-floating: none;
+  }
+}
+
+/* ==========================================================================
+   Icons
+   ========================================================================== */
+
+:root {
+  --icon-size-sm: 1rem; /* 16px, beside 13px text and status messages */
+  --icon-size-md: 1.25rem; /* 20px, beside 16px text and in buttons */
+  --icon-size-lg: 1.5rem; /* 24px, icon-only buttons and headers */
+}
+
+/* ==========================================================================
+   Motions
+   ========================================================================== */
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --duration-state: 150ms;
+  --duration-press: 160ms;
+  --duration-enter: 200ms;
+  --duration-crossfade: 250ms;
+  --duration-toast: 400ms;
+}
+
+/* Tokens built from --contrast-rgb are declared again on every surface,
+   so they recalculate when a surface changes --contrast-rgb. */
+
+:root,
+[data-surface] {
+  --bg-secondary: rgb(var(--contrast-rgb) / 0.06);
+  --bg-secondary-hover: rgb(var(--contrast-rgb) / 0.1);
+  --bg-secondary-active: rgb(var(--contrast-rgb) / 0.05);
+  --bg-disabled: rgb(var(--contrast-rgb) / 0.06);
+  --bg-overlay: rgb(var(--contrast-rgb) / 0.7);
+  --text-placeholder: rgb(var(--contrast-rgb) / 0.5);
+  --text-disabled: rgb(var(--contrast-rgb) / 0.3);
+  --border-default: rgb(var(--contrast-rgb) / 0.08);
+  --border-input: rgb(var(--contrast-rgb) / 0.2);
+  --border-input-hover: rgb(var(--contrast-rgb) / 0.4);
+  --border-disabled: rgb(var(--contrast-rgb) / 0.08);
+}
+
+/* ==========================================================================
+   Brand surface: forest sections remap a few semantic tokens.
+   ========================================================================== */
+
+[data-surface="default"] {
+  background: var(--bg-page);
+  color: var(--text-default);
+}
+
+[data-surface="brand"] {
+  --contrast-rgb: 255 255 255;
+
+  --text-default: var(--white);
+  --bg-action: var(--pink-200);
+  --bg-action-hover: var(--pink-300);
+  --bg-action-active: var(--pink-400);
+  --text-on-action: var(--forest-900);
+  --text-on-action-active: var(--forest-950);
+  --border-focus: var(--white);
+  --icon-live: var(--sage-300);
+
+  background: var(--bg-brand);
+  color: var(--text-default);
+}
