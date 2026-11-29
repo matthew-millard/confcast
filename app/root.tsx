@@ -7,11 +7,16 @@ import {
   ScrollRestoration,
 } from "react-router";
 
+import onestUrl from "@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url";
 import type { Route } from "./+types/root";
+import "./styles/fonts.css";
 import "./styles/tokens.css";
 import "./app.css";
 
-export const links: Route.LinksFunction = () => [{ rel: "icon", href: "/favicon.ico" }];
+export const links: Route.LinksFunction = () => [
+  { rel: "icon", href: "/favicon.ico" },
+  { rel: "preload", href: onestUrl, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+];
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
