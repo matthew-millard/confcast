@@ -133,20 +133,33 @@
 }
 
 /* ==========================================================================
-   Spacing
+   Padding
    ========================================================================== */
 
 :root {
-  --space-1: 0.25rem; /* 4px */
-  --space-2: 0.5rem; /* 8px */
-  --space-3: 0.75rem; /* 12px */
-  --space-4: 1rem; /* 16px */
-  --space-5: 1.25rem; /* 20px */
-  --space-6: 1.5rem; /* 24px */
-  --space-8: clamp(2rem, 1.757rem + 1.036vw, 3rem); /* 32 to 48px */
-  --space-10: clamp(2.5rem, 2.136rem + 1.553vw, 4rem); /* 40 to 64px */
-  --space-12: clamp(3rem, 2.515rem + 2.071vw, 5rem); /* 48 to 80px */
-  --space-16: clamp(4rem, 3.515rem + 2.071vw, 6rem); /* 64 to 96px */
+  --padding-2xs: 0.125rem; /* 2px */
+  --padding-xs: 0.25rem; /* 4px */
+  --padding-sm: 0.5rem; /* 8px */
+  --padding-md: 0.75rem; /* 12px */
+  --padding-lg: 1rem; /* 16px */
+  --padding-xl: 1.25rem; /* 20px */
+  --padding-2xl: 1.5rem; /* 24px */
+}
+
+/* ==========================================================================
+   Gap
+   ========================================================================== */
+
+:root {
+  --gap-2xs: 0.125rem; /* 2px */
+  --gap-xs: 0.25rem; /* 4px */
+  --gap-sm: 0.5rem; /* 8px */
+  --gap-md: 0.75rem; /* 12px */
+  --gap-lg: 1rem; /* 16px */
+  --gap-xl: 1.5rem; /* 24px */
+  --gap-2xl: clamp(2rem, 1.757rem + 1.036vw, 3rem); /* 32 to 48px */
+  --gap-3xl: clamp(2.5rem, 2.136rem + 1.553vw, 4rem); /* 40 to 64px */
+  --gap-4xl: clamp(4rem, 3.515rem + 2.071vw, 6rem); /* 64 to 96px */
 }
 
 /* ==========================================================================
@@ -211,6 +224,14 @@
 }
 
 /* ==========================================================================
+   Sizes
+   ========================================================================== */
+
+:root {
+  --size-target: 2.75rem; /* 44px, minimum height for anything you tap or click */
+}
+
+/* ==========================================================================
    Motions
    ========================================================================== */
 
@@ -224,6 +245,8 @@
   --duration-enter: 200ms;
   --duration-crossfade: 250ms;
   --duration-toast: 400ms;
+
+  --scale-press: 0.97;
 }
 
 /* Tokens built from --contrast-rgb are declared again on every surface,
