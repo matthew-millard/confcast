@@ -8,6 +8,7 @@ import {
 } from "react-router";
 
 import onestUrl from "@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url";
+import { IconProvider } from "@components/IconProvider/IconProvider";
 import type { Route } from "./+types/root";
 import "./styles/fonts.css";
 import "./styles/tokens.css";
@@ -28,7 +29,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        {children}
+        <IconProvider>{children}</IconProvider>
         <ScrollRestoration />
         <Scripts />
       </body>

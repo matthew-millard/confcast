@@ -17,6 +17,16 @@
     transform var(--duration-press) var(--ease-out);
 }
 
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.icon svg {
+  inline-size: var(--icon-size-md);
+  block-size: var(--icon-size-md);
+}
+
 .button:focus-visible {
   outline: var(--focus-outline);
   outline-offset: var(--focus-offset);

@@ -3,6 +3,7 @@ import { parseWithZod } from "@conform-to/zod/v4";
 import { data, Form, useNavigation } from "react-router";
 import { z } from "zod";
 import { createUserSession, requireAnonymous } from "@auth/session.server";
+import { Button } from "@components/Button/Button";
 import { createAccount, findUserByEmail } from "@domain/.server/account";
 import { normalizeEmail } from "@domain/email";
 import { sendVerificationEmail } from "@domain/.server/email";
@@ -128,9 +129,9 @@ export default function Signup({ actionData }: Route.ComponentProps) {
 
         <p id={form.errorId}>{form.errors?.[0]}</p>
 
-        <button type="submit" disabled={submitting}>
+        <Button type="submit" disabled={submitting}>
           {pending ? "Creating…" : "Create account"}
-        </button>
+        </Button>
       </Form>
     </>
   );

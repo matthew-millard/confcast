@@ -2,6 +2,7 @@ import { getFormProps, getInputProps, useForm } from "@conform-to/react";
 import { parseWithZod } from "@conform-to/zod/v4";
 import { data, Form, useNavigation } from "react-router";
 import { createUserSession, requireAnonymous } from "@auth/session.server";
+import { Button } from "@components/Button/Button";
 import { verifyCredentials } from "@domain/.server/account";
 import { normalizeEmail } from "@domain/email";
 import { loginSchema } from "@domain/login";
@@ -84,9 +85,9 @@ export default function Login({ actionData }: Route.ComponentProps) {
 
         <p id={form.errorId}>{form.errors?.[0]}</p>
 
-        <button type="submit" disabled={submitting}>
+        <Button type="submit" disabled={submitting}>
           {pending ? "Logging in…" : "Log in"}
-        </button>
+        </Button>
       </Form>
     </>
   );
