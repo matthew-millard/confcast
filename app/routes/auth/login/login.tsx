@@ -2,10 +2,10 @@ import { getFormProps, getInputProps, useForm } from "@conform-to/react";
 import { parseWithZod } from "@conform-to/zod/v4";
 import { data, Form, useNavigation } from "react-router";
 import { createUserSession, requireAnonymous } from "@auth/session.server";
+import { Button } from "@components/Button/Button";
 import { verifyCredentials } from "@domain/.server/account";
 import { normalizeEmail } from "@domain/email";
 import { loginSchema } from "@domain/login";
-import { useDelayedPending } from "@hooks/useDelayedPending";
 import { APP_NAME } from "@lib/app";
 import type { Route } from "./+types/login";
 
@@ -51,7 +51,6 @@ function safeRedirect(to: string | null): string {
 export default function Login({ actionData }: Route.ComponentProps) {
   const navigation = useNavigation();
   const submitting = navigation.state !== "idle";
-  const pending = useDelayedPending(submitting);
 
   const [form, fields] = useForm({
     lastResult: actionData,
@@ -84,9 +83,9 @@ export default function Login({ actionData }: Route.ComponentProps) {
 
         <p id={form.errorId}>{form.errors?.[0]}</p>
 
-        <button type="submit" disabled={submitting}>
-          {pending ? "Logging in…" : "Log in"}
-        </button>
+        <Button type="submit" pending={submitting}>
+          Log in
+        </Button>
       </Form>
     </>
   );
