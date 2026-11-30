@@ -7,6 +7,7 @@ type Props = Omit<BaseButton.Props, "className"> & {
   variant?: "primary" | "secondary";
   icon?: ReactNode;
   pending?: boolean;
+  fullWidth?: boolean;
 };
 
 export function Button({
@@ -14,12 +15,18 @@ export function Button({
   type = "button",
   icon,
   pending = false,
+  fullWidth = false,
   disabled,
   children,
   ...props
 }: Props) {
   const showSpinner = useDelayedPending(pending);
-  const classes = [styles.button, styles[variant], showSpinner && styles.pending]
+  const classes = [
+    styles.button,
+    styles[variant],
+    fullWidth && styles.fullWidth,
+    showSpinner && styles.pending,
+  ]
     .filter(Boolean)
     .join(" ");
 
