@@ -78,6 +78,7 @@
   /* Backgrounds */
   --bg-page: var(--gray-100);
   --bg-surface: var(--white);
+  --bg-input: var(--bg-surface);
   --bg-brand: var(--forest-900);
   --bg-action: var(--forest-800);
   --bg-action-hover: var(--forest-900);
@@ -93,8 +94,8 @@
   --text-error: var(--garnet-700);
 
   /* Borders */
-  --border-focus: var(--forest-800);
-  --border-error: var(--garnet-600);
+  --border-input-focus: var(--forest-600);
+  --border-input-error: var(--garnet-600);
 
   /* Icons */
   --icon-success: var(--sage-600);
@@ -259,11 +260,11 @@
   --bg-secondary-active: rgb(var(--contrast-rgb) / 0.05);
   --bg-disabled: rgb(var(--contrast-rgb) / 0.06);
   --bg-overlay: rgb(var(--contrast-rgb) / 0.7);
-  --text-placeholder: rgb(var(--contrast-rgb) / 0.5);
+  --text-placeholder: rgb(var(--contrast-rgb) / 0.65);
   --text-disabled: rgb(var(--contrast-rgb) / 0.3);
   --border-default: rgb(var(--contrast-rgb) / 0.08);
-  --border-input: rgb(var(--contrast-rgb) / 0.2);
-  --border-input-hover: rgb(var(--contrast-rgb) / 0.4);
+  --border-input: rgb(var(--contrast-rgb) / 0.5);
+  --border-input-hover: rgb(var(--contrast-rgb) / 0.7);
   --border-disabled: rgb(var(--contrast-rgb) / 0.08);
 }
 
@@ -280,12 +281,13 @@
   --contrast-rgb: 255 255 255;
 
   --text-default: var(--white);
+  --bg-input: rgb(255 255 255 / 0.08);
   --bg-action: var(--pink-200);
   --bg-action-hover: var(--pink-300);
   --bg-action-active: var(--pink-400);
   --text-on-action: var(--forest-900);
   --text-on-action-active: var(--forest-950);
-  --border-focus: var(--white);
+  --border-input-focus: var(--white);
   --icon-live: var(--sage-300);
 
   background: var(--bg-brand);

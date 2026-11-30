@@ -1,8 +1,9 @@
-import { getFormProps, getInputProps, useForm } from "@conform-to/react";
+import { getFormProps, useForm } from "@conform-to/react";
 import { parseWithZod } from "@conform-to/zod/v4";
 import { data, Form, useNavigation } from "react-router";
 import { createUserSession, requireAnonymous } from "@auth/session.server";
 import { Button } from "@components/Button/Button";
+import { TextField } from "@components/TextField/TextField";
 import { verifyCredentials } from "@domain/.server/account";
 import { normalizeEmail } from "@domain/email";
 import { loginSchema } from "@domain/login";
@@ -64,28 +65,29 @@ export default function Login({ actionData }: Route.ComponentProps) {
   return (
     <>
       <h1>Log in</h1>
-
       <Form method="post" {...getFormProps(form)} noValidate>
-        <div>
-          <label htmlFor={fields.email.id}>Email</label>
-          <input {...getInputProps(fields.email, { type: "email" })} autoComplete="email" />
-          <p id={fields.email.errorId}>{fields.email.errors?.[0]}</p>
-        </div>
-
-        <div>
-          <label htmlFor={fields.password.id}>Password</label>
-          <input
-            {...getInputProps(fields.password, { type: "password" })}
-            autoComplete="current-password"
-          />
-          <p id={fields.password.errorId}>{fields.password.errors?.[0]}</p>
-        </div>
-
-        <p id={form.errorId}>{form.errors?.[0]}</p>
-
+        <TextField
+          key={fields.email.key}
+          label="Email"
+          type="email"
+          name={fields.email.name}
+          defaultValue={fields.email.initialValue}
+          error={fields.email.errors?.[0]}
+          autoComplete="email"
+        />
+        <TextField
+          key={fields.password.key}
+          label="Password"
+          type="password"
+          name={fields.password.name}
+          defaultValue={fields.password.initialValue}
+          error={fields.password.errors?.[0]}
+          autoComplete="current-password"
+        />
         <Button type="submit" pending={submitting}>
           Log in
         </Button>
+        <p id={form.errorId}>{form.errors?.[0]}</p>
       </Form>
     </>
   );
