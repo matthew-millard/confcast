@@ -11,6 +11,7 @@ const meta = {
     icon: "None",
     disabled: false,
     pending: false,
+    fullWidth: false,
     onClick: fn(),
   },
   argTypes: {
@@ -58,6 +59,10 @@ export const Pending: Story = {
     await expect(args.onClick).not.toHaveBeenCalled();
     await waitFor(() => expect(canvasElement.querySelector('[class*="spinner"]')).not.toBeNull());
   },
+};
+
+export const FullWidth: Story = {
+  args: { fullWidth: true },
 };
 
 export const WithIcon: Story = {

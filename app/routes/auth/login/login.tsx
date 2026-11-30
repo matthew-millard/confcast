@@ -3,6 +3,7 @@ import { parseWithZod } from "@conform-to/zod/v4";
 import { data, Form, useNavigation } from "react-router";
 import { createUserSession, requireAnonymous } from "@auth/session.server";
 import { Button } from "@components/Button/Button";
+import { Stack } from "@components/Stack/Stack";
 import { TextField } from "@components/TextField/TextField";
 import { verifyCredentials } from "@domain/.server/account";
 import { normalizeEmail } from "@domain/email";
@@ -66,28 +67,30 @@ export default function Login({ actionData }: Route.ComponentProps) {
     <>
       <h1>Log in</h1>
       <Form method="post" {...getFormProps(form)} noValidate>
-        <TextField
-          key={fields.email.key}
-          label="Email"
-          type="email"
-          name={fields.email.name}
-          defaultValue={fields.email.initialValue}
-          error={fields.email.errors?.[0]}
-          autoComplete="email"
-        />
-        <TextField
-          key={fields.password.key}
-          label="Password"
-          type="password"
-          name={fields.password.name}
-          defaultValue={fields.password.initialValue}
-          error={fields.password.errors?.[0]}
-          autoComplete="current-password"
-        />
-        <Button type="submit" pending={submitting}>
-          Log in
-        </Button>
-        <p id={form.errorId}>{form.errors?.[0]}</p>
+        <Stack gap="sm">
+          <TextField
+            key={fields.email.key}
+            label="Email"
+            type="email"
+            name={fields.email.name}
+            defaultValue={fields.email.initialValue}
+            error={fields.email.errors?.[0]}
+            autoComplete="email"
+          />
+          <TextField
+            key={fields.password.key}
+            label="Password"
+            type="password"
+            name={fields.password.name}
+            defaultValue={fields.password.initialValue}
+            error={fields.password.errors?.[0]}
+            autoComplete="current-password"
+          />
+          <Button type="submit" pending={submitting}>
+            Log in
+          </Button>
+          <p id={form.errorId}>{form.errors?.[0]}</p>
+        </Stack>
       </Form>
     </>
   );

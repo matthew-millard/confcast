@@ -5,7 +5,7 @@
 }
 
 .label {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-base);
   font-weight: var(--font-weight-medium);
 }
 
@@ -64,7 +64,6 @@
 }
 
 .hint {
-  margin: 0;
   font-size: var(--font-size-sm);
   color: var(--text-placeholder);
 }
@@ -74,7 +73,6 @@
 }
 
 .error {
-  margin: 0;
   font-size: var(--font-size-sm);
   color: var(--text-error);
 }

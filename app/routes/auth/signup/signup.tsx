@@ -4,6 +4,7 @@ import { data, Form, useNavigation } from "react-router";
 import { z } from "zod";
 import { createUserSession, requireAnonymous } from "@auth/session.server";
 import { Button } from "@components/Button/Button";
+import { Stack } from "@components/Stack/Stack";
 import { TextField } from "@components/TextField/TextField";
 import { createAccount, findUserByEmail } from "@domain/.server/account";
 import { normalizeEmail } from "@domain/email";
@@ -95,45 +96,47 @@ export default function Signup({ actionData }: Route.ComponentProps) {
     <>
       <h1>Create your account</h1>
       <Form method="post" {...getFormProps(form)} noValidate>
-        <TextField
-          key={fields.name.key}
-          label="Organization name"
-          name={fields.name.name}
-          defaultValue={fields.name.initialValue}
-          error={fields.name.errors?.[0]}
-          autoComplete="organization"
-        />
-        <TextField
-          key={fields.email.key}
-          label="Email"
-          type="email"
-          name={fields.email.name}
-          defaultValue={fields.email.initialValue}
-          error={fields.email.errors?.[0]}
-          autoComplete="email"
-        />
-        <TextField
-          key={fields.password.key}
-          label="Password"
-          type="password"
-          name={fields.password.name}
-          defaultValue={fields.password.initialValue}
-          hint="At least 8 characters."
-          error={fields.password.errors?.[0]}
-          autoComplete="new-password"
-        />
-        <div className="honeypot" aria-hidden="true">
-          <label htmlFor={fields[HONEYPOT_FIELD].id}>Company</label>
-          <input
-            {...getInputProps(fields[HONEYPOT_FIELD], { type: "text" })}
-            tabIndex={-1}
-            autoComplete="off"
+        <Stack gap="sm">
+          <TextField
+            key={fields.name.key}
+            label="Organization name"
+            name={fields.name.name}
+            defaultValue={fields.name.initialValue}
+            error={fields.name.errors?.[0]}
+            autoComplete="organization"
           />
-        </div>
-        <Button type="submit" pending={submitting}>
-          Create account
-        </Button>
-        <p id={form.errorId}>{form.errors?.[0]}</p>
+          <TextField
+            key={fields.email.key}
+            label="Email"
+            type="email"
+            name={fields.email.name}
+            defaultValue={fields.email.initialValue}
+            error={fields.email.errors?.[0]}
+            autoComplete="email"
+          />
+          <TextField
+            key={fields.password.key}
+            label="Password"
+            type="password"
+            name={fields.password.name}
+            defaultValue={fields.password.initialValue}
+            hint="At least 8 characters."
+            error={fields.password.errors?.[0]}
+            autoComplete="new-password"
+          />
+          <div className="honeypot" aria-hidden="true">
+            <label htmlFor={fields[HONEYPOT_FIELD].id}>Company</label>
+            <input
+              {...getInputProps(fields[HONEYPOT_FIELD], { type: "text" })}
+              tabIndex={-1}
+              autoComplete="off"
+            />
+          </div>
+          <Button type="submit" pending={submitting}>
+            Create account
+          </Button>
+          <p id={form.errorId}>{form.errors?.[0]}</p>
+        </Stack>
       </Form>
     </>
   );
